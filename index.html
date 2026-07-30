@@ -3,226 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReuxRP - Tipy & Návody</title>
+    <title>Návody - Výroba a Pěstování</title>
     <style>
-        :root {
-            --bg-color: #0f0f12;
-            --card-bg: #18181f;
-            --accent-color: #a855f7; /* Fialový akcent */
-            --accent-hover: #9333ea;
-            --text-color: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #27272a;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
             padding: 20px;
+            line-height: 1.6;
         }
-
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(180deg, #1f192b 0%, var(--bg-color) 100%);
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 30px;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        header p {
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-
         .container {
-            max-width: 1100px;
+            max-width: 900px;
             margin: 0 auto;
         }
-
-        .section-title {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            border-left: 4px solid var(--accent-color);
-            padding-left: 10px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent-color);
-        }
-
-        .card h3 {
-            color: var(--accent-color);
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-        }
-
-        .card ul {
-            list-style-type: none;
-            margin-top: 10px;
-        }
-
-        .card ul li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
-            color: var(--text-muted);
-        }
-
-        .card ul li::before {
-            content: "•";
-            color: var(--accent-color);
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .tag {
-            display: inline-block;
-            background-color: rgba(168, 85, 247, 0.15);
-            color: var(--accent-color);
-            padding: 3px 8px;
-            font-size: 0.8rem;
-            border-radius: 4px;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .warning-box {
-            background-color: rgba(239, 68, 68, 0.1);
-            border-left: 4px solid #ef4444;
-            padding: 15px;
-            margin-bottom: 30px;
-            border-radius: 4px;
-            color: #fca5a5;
-        }
-
-        footer {
+        h1 {
             text-align: center;
+            color: #ffffff;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        .tip-box {
+            background-color: #1b3a4b;
+            border-left: 5px solid #00b4d8;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        .section {
+            background-color: #1e1e1e;
             padding: 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: 40px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            color: #4ea8de;
+            margin-top: 0;
+        }
+        h3 {
+            color: #90e0ef;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .price {
+            color: #52b788;
+            font-weight: bold;
+        }
+        .warning {
+            background-color: #3d0000;
+            border-left: 5px solid #d90429;
+            padding: 10px 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        .location-info {
+            background-color: #2b2b2b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>ReuxRP - Průvodce & Tipy</h1>
-        <p>Neoficiální přehled návodů, lokací a nelegálních aktivit</p>
-    </header>
+<div class="container">
 
-    <div class="container">
+    <h1>NÁVODY PRO VÝROBU A PĚSTOVÁNÍ</h1>
 
-        <div class="warning-box">
-            <strong>Důležité upozornění:</strong> Nezapomínej na pravidlo IC vs. OOC! Znalosti z této stránky používej s rozumem a nezapomínej na správné RPení při zjišťování informací ve hře.
-        </div>
-
-        <!-- SEKCIE DROGY -->
-        <h2 class="section-title">Nelegální výroba & Drogy</h2>
-        <div class="grid">
-            
-            <div class="card">
-                <span class="tag">NÁVOD</span>
-                <h3>Marihuana</h3>
-                <p>Základní droga vhodná pro začátečníky.</p>
-                <ul>
-                    <li><strong>Sběr:</strong> Koupit semínka / najít pole</li>
-                    <li><strong>Zpracování:</strong> Balení do sáčků</li>
-                    <li><strong>Co je potřeba:</strong> Váha, sáčky</li>
-                    <li><strong>Lokace:</strong> Zjisti IC cestou / [Doplň souřadnice/popis]</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <span class="tag">NÁVOD</span>
-                <h3>METH (Pervitin)</h3>
-                <p>Pokročilejší výroba vyžadující přesné recepty.</p>
-                <ul>
-                    <li><strong>Ingredience:</strong> Ephedrin, Acetons atd.</li>
-                    <li><strong>Postup:</strong> Správný poměr chemikálií v labce</li>
-                    <li><strong>Riziko:</strong> Možnost výbuchu při špatném poměru</li>
-                    <li><strong>Lokace labky:</strong> [Doplň popis lokace]</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <span class="tag">NÁVOD</span>
-                <h3>Koka / Kokain</h3>
-                <p>Výnosná nelegální aktivita s vyšším rizikem.</p>
-                <ul>
-                    <li><strong>Sběr:</strong> Sbírání listů koky</li>
-                    <li><strong>Zpracování:</strong> Chemická úprava na balíčky</li>
-                    <li><strong>Co je potřeba:</strong> Benzín / Chemikálie, černé sáčky</li>
-                    <li><strong>Lokace:</strong> [Doplň popis lokace]</li>
-                </ul>
-            </div>
-
-        </div>
-
-        <!-- SEKCIE DŮLEŽITÉ LOKACE -->
-        <h2 class="section-title">Užitečné Lokace</h2>
-        <div class="grid">
-
-            <div class="card">
-                <span class="tag">LOKACE</span>
-                <h3>Prodejci & Praní peněz</h3>
-                <p>Kde proměnit špinavé peníze nebo prodat zboží.</p>
-                <ul>
-                    <li><strong>NPC Prodejce:</strong> [Popis lokace / GPS]</li>
-                    <li><strong>Prčka (Praní):</strong> [Místo a procenta z praní]</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <span class="tag">LOKACE</span>
-                <h3>Ilegální Obchody</h3>
-                <p>Místa pro nákup speciálního vybavení.</p>
-                <ul>
-                    <li><strong>Páčidla & Lockpicky:</strong> [Kde koupit]</li>
-                    <li><strong>Nástroje na drogy:</strong> [Kde koupit váhy/sáčky]</li>
-                </ul>
-            </div>
-
-        </div>
-
+    <!-- TIP BOX -->
+    <div class="tip-box">
+        <strong>💡 TÝMOVÝ TIP:</strong> <strong>Meth je nejlepší volba!</strong> Z hlediska výdělků a efektivity se vaření methu vyplatí nejvíce ze všech dostupných drog.
     </div>
 
-    <footer>
-        <p>Vytvořeno pro komunitu ReuxRP • Není oficiální stránkou serveru</p>
-    </footer>
+    <!-- TRÁVA -->
+    <div class="section">
+        <h2>🌿 PĚSTOVÁNÍ A ZPRACOVÁNÍ TRÁVY</h2>
+        <p><em>Oficiální postup pro pěstitele a dealery v síti Midnight Express.</em></p>
+
+        <h3>1. Nákup surovin & vybavení</h3>
+        <p>K pěstování budeš potřebovat tyto věci ze shopu:</p>
+        <ul>
+            <li><strong>Jakékoliv semínko:</strong> OG Kush (<span class="price">$200</span>) / Northern Lights (<span class="price">$220</span>) / Do-Si-Dos (<span class="price">$250</span>) / Acapulco Gold (<span class="price">$275</span>)</li>
+            <li><strong>Květináč (Plant Pot):</strong> <span class="price">$450</span></li>
+            <li><strong>Voda (Water Bottle):</strong> <span class="price">$20</span></li>
+            <li><strong>Spotřební materiál na balení:</strong> Pytlíky (Baggy – <span class="price">$5</span>) nebo Papírky (Rolling Paper – <span class="price">$50</span>)</li>
+        </ul>
+
+        <div class="location-info">
+            <strong>📍 Lokace prodejce semínek a potřeb:</strong> Budova obchodu (zobrazená na fotce u hlavní silnice). Zde nakoupíš semínka, květináče a chemikálie.
+        </div>
+
+        <h3>2. Postup pěstování</h3>
+        <ul>
+            <li><strong>Příprava:</strong> Polož Plant Pot na skryté a bezpečné místo.</li>
+            <li><strong>Zasazení:</strong> Do květináče vlož semínko a zalij ho Water Bottle.</li>
+            <li><strong>Růst:</strong> Čekej 4 hodiny, než kytka plně vyroste.</li>
+            <li><strong>Sklizeň:</strong> Po 4 hodinách skliď hotovou trávu.</li>
+        </ul>
+
+        <h3>3. Zpracování a balení</h3>
+        <p>Sklizenou trávu zpracuješ na stolu podle toho, co chceš prodávat:</p>
+        <ul>
+            <li><strong>Pytlíkování (Bagged Weed):</strong> Přestup k Bagging Table + použij Baggy (<span class="price">$5</span>). <em>(Vhodné pro prodej na ulici NPC / Hráči za cca $1,200 – $1,500.)</em></li>
+            <li><strong>Motání Jointů (Joints):</strong> Přestup k Joint Roller Table + použij Rolling Paper (<span class="price">$50</span>). <em>(Vhodné pro rychlý prodej ubalených kusů.)</em></li>
+        </ul>
+
+        <div class="warning">
+            <strong>⚠️ DŮLEŽITÉ UPOZORNĚNÍ:</strong>
+            <ul>
+                <li>Pěstování trvá 4 hodiny – hlídejte si čas a nezapomeňte, kde máte květináče položené!</li>
+                <li>Květináče ani stoly nenechávejte na očích LSPD.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- METH -->
+    <div class="section">
+        <h2>🧊 VAŘENÍ A ZPRACOVÁNÍ METHU</h2>
+        <p><em>Oficiální postup pro kuchaře a dealery v síti Midnight Express.</em></p>
+
+        <h3>1. 🛒 Nákup surovin & vybavení</h3>
+        <p>K výrobě methu budeš potřebovat tyto chemikálie a vybavení:</p>
+        <ul>
+            <li><strong>Pseudo (Pseudoefedrin):</strong> <span class="price">$85</span></li>
+            <li><strong>Acid (Kyselina):</strong> <span class="price">$85</span></li>
+            <li><strong>Phos (Fosfor):</strong> <span class="price">$10</span></li>
+            <li><strong>Empty Tray (Prázdný plech):</strong> <span class="price">$175</span></li>
+            <li><strong>Baggy (Sáčky):</strong> <span class="price">$5 / ks</span></li>
+        </ul>
+
+        <p><strong>Laboratoř & Stoly:</strong></p>
+        <ul>
+            <li>Meth Cooking Table (Vařící stůl)</li>
+            <li>Meth Oven (Pec)</li>
+            <li>Meth Chiller (Chladicí box)</li>
+            <li>Bagging Table (Stůl na balení)</li>
+        </ul>
+
+        <div class="location-info">
+            <strong>📍 Lokace na prodej stolu:</strong> Temná ulička mezi budovami (zobrazená na druhem snímku). Zde lze zakoupit výrobní stoly.
+        </div>
+
+        <h3>2. 🧪 Krok za krokem: Postup vaření</h3>
+        <ol>
+            <li><strong>Smíchání surovin (Cooking Table):</strong> Přistup k Meth Cooking Table a vlož do něj všechny 3 láhve: Pseudo ($85), Acid ($85) a Phos ($10). <em>Získáš Liquid Meth (Tekutý meth).</em></li>
+            <li><strong>Příprava plechu (Meth Oven):</strong> Vezmi Empty Tray ($175) a Liquid Meth. Na Meth Oven nalij tekutý meth na prázdný plech.</li>
+            <li><strong>Chlazení (Meth Chiller):</strong> Vlož naplněný plech do Meth Chillenu, aby ztuhnul na krystaly. <em>Získáš Meth Tray (Plech se ztuhlým methem).</em></li>
+            <li><strong>Rozbíjení krystalů (Meth Oven):</strong> Vrať Meth Tray zpět na Meth Oven. Pomocí kladiva (které už je přímo na stole) rozbij ztuhlý meth na čisté krystaly.</li>
+            <li><strong>Pytlíkování (Bagging Table):</strong> Přesuň se k Bagging Table a použij Baggy ($5). <em>Získáš hotové sáčky s methem připravené k prodeji!</em></li>
+        </ol>
+    </div>
+
+    <!-- HEROIN -->
+    <div class="section">
+        <h2>💉 NÁVOD: VÝROBA HEROINU</h2>
+
+        <h3>1. 🛒 Potřebné suroviny a stůl</h3>
+        <ul>
+            <li><strong>Heroin Cooking Table</strong> (Speciální stůl na vaření)</li>
+            <li><strong>Poppy Resin</strong> (Maková pryskyřice)</li>
+            <li><strong>Acetic Anhydride</strong> (Chemikálie / Anhydrid)</li>
+            <li><strong>Empty Syringe</strong> (Prázdná stříkačka)</li>
+        </ul>
+
+        <h3>2. 🧪 Postup výroby</h3>
+        <ol>
+            <li><strong>Příprava stolu:</strong> Polož a otevři Heroin Cooking Table <em>(zapalovač i lžíce jsou již součástí stolu)</em>.</li>
+            <li><strong>Zahřátí směsi:</strong> Na lžíci smíchej Poppy Resin + Acetic Anhydride a pomocí integrovaného zapalovače směs rozehřej.</li>
+            <li><strong>Plnění:</strong> Hotovou tekutou směs z nasáklé lžíce natáhni do Empty Syringe.</li>
+            <li><strong>Výsledek:</strong> Získáš hotovou naplněnou stříkačku připravenou k prodeji nebo použití.</li>
+        </ol>
+    </div>
+
+</div>
 
 </body>
 </html>
