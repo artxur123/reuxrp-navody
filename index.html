@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReuxRP - Tipy & Návody</title>
+    <style>
+        :root {
+            --bg-color: #0f0f12;
+            --card-bg: #18181f;
+            --accent-color: #a855f7; /* Fialový akcent */
+            --accent-hover: #9333ea;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #27272a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #1f192b 0%, var(--bg-color) 100%);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+        }
+
+        .card h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .card ul {
+            list-style-type: none;
+            margin-top: 10px;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(168, 85, 247, 0.15);
+            color: var(--accent-color);
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            color: #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ReuxRP - Průvodce & Tipy</h1>
+        <p>Neoficiální přehled návodů, lokací a nelegálních aktivit</p>
+    </header>
+
+    <div class="container">
+
+        <div class="warning-box">
+            <strong>Důležité upozornění:</strong> Nezapomínej na pravidlo IC vs. OOC! Znalosti z této stránky používej s rozumem a nezapomínej na správné RPení při zjišťování informací ve hře.
+        </div>
+
+        <!-- SEKCIE DROGY -->
+        <h2 class="section-title">Nelegální výroba & Drogy</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <span class="tag">NÁVOD</span>
+                <h3>Marihuana</h3>
+                <p>Základní droga vhodná pro začátečníky.</p>
+                <ul>
+                    <li><strong>Sběr:</strong> Koupit semínka / najít pole</li>
+                    <li><strong>Zpracování:</strong> Balení do sáčků</li>
+                    <li><strong>Co je potřeba:</strong> Váha, sáčky</li>
+                    <li><strong>Lokace:</strong> Zjisti IC cestou / [Doplň souřadnice/popis]</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="tag">NÁVOD</span>
+                <h3>METH (Pervitin)</h3>
+                <p>Pokročilejší výroba vyžadující přesné recepty.</p>
+                <ul>
+                    <li><strong>Ingredience:</strong> Ephedrin, Acetons atd.</li>
+                    <li><strong>Postup:</strong> Správný poměr chemikálií v labce</li>
+                    <li><strong>Riziko:</strong> Možnost výbuchu při špatném poměru</li>
+                    <li><strong>Lokace labky:</strong> [Doplň popis lokace]</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="tag">NÁVOD</span>
+                <h3>Koka / Kokain</h3>
+                <p>Výnosná nelegální aktivita s vyšším rizikem.</p>
+                <ul>
+                    <li><strong>Sběr:</strong> Sbírání listů koky</li>
+                    <li><strong>Zpracování:</strong> Chemická úprava na balíčky</li>
+                    <li><strong>Co je potřeba:</strong> Benzín / Chemikálie, černé sáčky</li>
+                    <li><strong>Lokace:</strong> [Doplň popis lokace]</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- SEKCIE DŮLEŽITÉ LOKACE -->
+        <h2 class="section-title">Užitečné Lokace</h2>
+        <div class="grid">
+
+            <div class="card">
+                <span class="tag">LOKACE</span>
+                <h3>Prodejci & Praní peněz</h3>
+                <p>Kde proměnit špinavé peníze nebo prodat zboží.</p>
+                <ul>
+                    <li><strong>NPC Prodejce:</strong> [Popis lokace / GPS]</li>
+                    <li><strong>Prčka (Praní):</strong> [Místo a procenta z praní]</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="tag">LOKACE</span>
+                <h3>Ilegální Obchody</h3>
+                <p>Místa pro nákup speciálního vybavení.</p>
+                <ul>
+                    <li><strong>Páčidla & Lockpicky:</strong> [Kde koupit]</li>
+                    <li><strong>Nástroje na drogy:</strong> [Kde koupit váhy/sáčky]</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Vytvořeno pro komunitu ReuxRP • Není oficiální stránkou serveru</p>
+    </footer>
+
+</body>
+</html>
