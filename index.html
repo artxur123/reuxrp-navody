@@ -1,459 +1,620 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REUXRP - PRŮVODCE & TIPY</title>
-    <style>
-        :root {
-            --bg-color: #0d0e12;
-            --card-bg: #16181e;
-            --card-border: #232630;
-            --purple-accent: #9d4edd;
-            --purple-hover: #c77dff;
-            --text-main: #ffffff;
-            --text-sub: #a0a5b5;
-            --danger-bg: #2a1215;
-            --danger-border: #8b0000;
-            --danger-text: #ff6b6b;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTXUR REALMS — Pravidla, návod a informace o serveru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slatebg: '#090d16',
+            cardbg: '#111827',
+            cardborder: '#1f2937',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Jemná mřížka a atmosférické podsvícení pro herní vzhled */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
 
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-        }
+    @keyframes toastIn {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
 
-        .container {
-            max-width: 1100px;
-            width: 100%;
-        }
-
-        /* HEADER */
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-            color: var(--purple-accent);
-            text-transform: uppercase;
-        }
-
-        header p {
-            color: var(--text-sub);
-            margin: 0;
-        }
-
-        /* WARNING BOX */
-        .warning-box {
-            background-color: var(--danger-bg);
-            border-left: 4px solid var(--danger-border);
-            padding: 15px 20px;
-            border-radius: 6px;
-            margin-bottom: 40px;
-            font-size: 0.95rem;
-            color: var(--danger-text);
-        }
-
-        .warning-box strong {
-            color: #fff;
-        }
-
-        /* SECTIONS */
-        .section-title {
-            font-size: 1.5rem;
-            border-left: 4px solid var(--purple-accent);
-            padding-left: 12px;
-            margin-bottom: 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        /* CARDS */
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 20px;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-            position: relative;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--purple-accent);
-            box-shadow: 0 8px 20px rgba(157, 78, 221, 0.15);
-        }
-
-        .badge {
-            display: inline-block;
-            background-color: rgba(157, 78, 221, 0.2);
-            color: var(--purple-accent);
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 3px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .card h3 {
-            margin: 0 0 8px 0;
-            font-size: 1.3rem;
-            color: #fff;
-        }
-
-        .card p.desc {
-            color: var(--text-sub);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-        }
-
-        .card ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            font-size: 0.88rem;
-            color: #ccc;
-        }
-
-        .card ul li {
-            margin-bottom: 6px;
-        }
-
-        .card ul li strong {
-            color: #fff;
-        }
-
-        /* MODAL WINDOW */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-            box-sizing: border-box;
-            backdrop-filter: blur(5px);
-        }
-
-        .modal-content {
-            background-color: var(--card-bg);
-            border: 1px solid var(--purple-accent);
-            border-radius: 10px;
-            max-width: 700px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 30px;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.8rem;
-            color: var(--text-sub);
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .close-btn:hover {
-            color: #fff;
-        }
-
-        .modal-body h2 {
-            color: var(--purple-accent);
-            margin-top: 0;
-        }
-
-        .modal-body h3 {
-            color: #fff;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px;
-            margin-top: 20px;
-        }
-
-        .price {
-            color: #52b788;
-            font-weight: bold;
-        }
-
-        .tip-box-modal {
-            background-color: rgba(157, 78, 221, 0.15);
-            border-left: 4px solid var(--purple-accent);
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-        }
-
-        .location-info {
-            background-color: #232630;
-            padding: 12px;
-            border-radius: 6px;
-            margin: 10px 0;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--text-sub);
-            font-size: 0.8rem;
-            margin-top: 50px;
-        }
-    </style>
+    .toast-animate {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slatebg text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+  <!-- =====================================================================
+       HLAVNÍ KONFIGURACE SERVERU (SNADNO UPRAVITELNÉ PROMĚNNÉ V JS)
+       Můžeš upravit i přímo v HTML, ale změna zde přepíše vše na jednom místě.
+       ===================================================================== -->
+  <script>
+    const SERVER_CONFIG = {
+      name: 'ARTXUR REALMS',
+      tagline: 'Custom RPG & Dungeons • Vlastní zbraně • Komunita pro kámoše i nové hráče',
+      ip: 'play.vas-server.cz',
+      version: '1.21.4+ (PaperMC)',
+      resourcePackStatus: 'Doporučeno povolit (automaticky při připojení)',
+      discordText: 'Připoj se na náš Discord pro týmy do dungeonů a hlášení chyb',
+    };
+  </script>
 
-<div class="container">
+  <!-- Horní navigační lišta -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slatebg/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Název serveru v hlavičce -->
+      <a href="#top" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400/20 via-cyan-400/15 to-amber-400/20 border border-emerald-400/30 text-emerald-300 shadow-inner">
+          <!-- Vlastní SVG ikona meče / štítu -->
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <div>
+          <div id="header-server-name" class="text-sm font-extrabold tracking-wider text-white sm:text-base">
+            ARTXUR REALMS
+          </div>
+          <div class="text-[11px] font-medium text-emerald-400/90">
+            RPG • Dungeony • Custom Gear
+          </div>
+        </div>
+      </a>
 
-    <header>
-        <h1>REUXRP - PRŮVODCE & TIPY</h1>
-        <p>Neoficiální přehled návodů, lokací a nelegálních aktivit</p>
-    </header>
-
-    <div class="warning-box">
-        <strong>Důležité upozornění:</strong> Nezapomínej na pravidlo IC vs. OOC! Znalosti z této stránky používej s rozumem a nezapomínej na správné RPení při zjišťování informací ve hře.
+      <!-- Odkazy v navigaci -->
+      <nav aria-label="Hlavní navigace" class="flex items-center gap-2 sm:gap-4">
+        <a
+          href="#navod"
+          class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-cyan-300 sm:text-sm"
+        >
+          Návod
+        </a>
+        <a
+          href="#pravidla"
+          class="rounded-xl px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-amber-300 sm:text-sm"
+        >
+          Pravidla
+        </a>
+        <button
+          type="button"
+          onclick="copyServerIp()"
+          class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 border border-emerald-400/30 transition hover:bg-emerald-500/25 active:scale-[0.99] cursor-pointer"
+        >
+          <span>Kopírovat IP</span>
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <!-- SEKTOR 1: DROGY -->
-    <div class="section-title">Nelegální výroba & Drogy</div>
-    <div class="grid">
+  <main id="top">
+    <!-- =====================================================================
+         1. HERO SEKCE (NÁZEV SERVERU, IP BOX, VERZE, RYCHLÁ TLAČÍTKA)
+         ===================================================================== -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 bg-grid-pattern py-14 sm:py-20">
+      <!-- Dekorativní barevná záře v pozadí -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-32 right-0 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
 
-        <!-- KARTA MARIHUANA -->
-        <div class="card" onclick="openModal('weed-modal')">
-            <span class="badge">NÁVOD</span>
-            <h3>Marihuana</h3>
-            <p class="desc">Základní droga vhodná pro začátečníky.</p>
-            <ul>
-                <li><strong>Sběr:</strong> Koupit semínka / zasadit</li>
-                <li><strong>Zpracování:</strong> Balení do sáčků / jointy</li>
-                <li><strong>Co je potřeba:</strong> Květináč, voda, sáčky</li>
-                <li><strong>Doba růstu:</strong> 4 hodiny</li>
-            </ul>
+      <div class="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">
+        <!-- Badge stavu / verze -->
+        <div class="mb-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hero-version-badge">Verze: 1.21.4+</span>
+          <span class="text-emerald-400/50">•</span>
+          <span>Čistý klient stačí (bez nutnosti modpacku)</span>
         </div>
 
-        <!-- KARTA METH -->
-        <div class="card" onclick="openModal('meth-modal')">
-            <span class="badge">NÁVOD</span>
-            <h3>METH (Pervitin)</h3>
-            <p class="desc">Pokročilejší výroba vyžadující přesné recepty.</p>
-            <ul>
-                <li><strong>Ingredience:</strong> Pseudo, Kyselina, Fosfor</li>
-                <li><strong>Postup:</strong> Vaření, chlazení, rozbíjení</li>
-                <li><strong>Výhodnost:</strong> 🔥 Nejlepší výdělek</li>
-                <li><strong>Zařízení:</strong> Vařící stůl, pec, chladič</li>
-            </ul>
-        </div>
+        <!-- Hlavní nadpis – zde si můžeš snadno přepsat název serveru -->
+        <h1 id="hero-server-name" class="text-4xl font-black tracking-tight text-white sm:text-6xl md:text-7xl">
+          ARTXUR <span class="bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">REALMS</span>
+        </h1>
 
-        <!-- KARTA HEROIN -->
-        <div class="card" onclick="openModal('heroin-modal')">
-            <span class="badge">NÁVOD</span>
-            <h3>Heroin</h3>
-            <p class="desc">Specifická chemická úprava z makové pryskyřice.</p>
-            <ul>
-                <li><strong>Ingredience:</strong> Poppy Resin, Anhydrid</li>
-                <li><strong>Postup:</strong> Zahřátí směsi a plnění</li>
-                <li><strong>Zařízení:</strong> Heroin Cooking Table</li>
-                <li><strong>Výsledek:</strong> Naplněná stříkačka</li>
-            </ul>
-        </div>
+        <p id="hero-tagline" class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">
+          Custom RPG &amp; Dungeons • Vlastní zbraně • Komunita pro kámoše i nové hráče
+        </p>
 
-    </div>
-
-    <!-- SEKTOR 2: LOKACE -->
-    <div class="section-title">Užitečné Lokace</div>
-    <div class="grid">
-
-        <!-- KARTA SEED SHOP -->
-        <div class="card" onclick="openModal('shop-location-modal')">
-            <span class="badge">LOKACE</span>
-            <h3>Prodejce semínek a potřeb</h3>
-            <p class="desc">Místo pro nákup základního vybavení.</p>
-            <ul>
-                <li><strong>Semínka:</strong> OG Kush, Northern Lights...</li>
-                <li><strong>Vybavení:</strong> Květináče, voda, chemie</li>
-                <li><strong>Popis:</strong> Budova obchodu u hlavní silnice</li>
-            </ul>
-        </div>
-
-        <!-- KARTA TABLE SHOP -->
-        <div class="card" onclick="openModal('table-location-modal')">
-            <span class="badge">LOKACE</span>
-            <h3>Prodejce stolu na výrobu</h3>
-            <p class="desc">Skryté místo pro nákup výrobních stolů.</p>
-            <ul>
-                <li><strong>Nabídka:</strong> Meth & Heroin stoly</li>
-                <li><strong>Popis:</strong> Ulička mezi budovami</li>
-                <li><strong>Poznámka:</strong> Opatrně na LSPD!</li>
-            </ul>
-        </div>
-
-    </div>
-
-    <footer>
-        Vytvořeno pro komunitu ReuxRP • Není oficiální stránkou serveru
-    </footer>
-
-</div>
-
-
-<!-- ================= VYSKAKOVACÍ OKNA (MODALY) ================= -->
-
-<!-- MODAL: MARIHUANA -->
-<div id="weed-modal" class="modal-overlay" onclick="closeModalOnOutside(event, 'weed-modal')">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal('weed-modal')">&times;</span>
-        <div class="modal-body">
-            <h2>🌿 PĚSTOVÁNÍ A ZPRACOVÁNÍ TRÁVY</h2>
-            <p><em>Oficiální postup pro pěstitele a dealery v síti Midnight Express.</em></p>
-            
-            <h3>1. Nákup surovin & vybavení</h3>
-            <ul>
-                <li><strong>Semínka:</strong> OG Kush (<span class="price">$200</span>), Northern Lights (<span class="price">$220</span>), Do-Si-Dos (<span class="price">$250</span>), Acapulco Gold (<span class="price">$275</span>)</li>
-                <li><strong>Květináč (Plant Pot):</strong> <span class="price">$450</span></li>
-                <li><strong>Voda (Water Bottle):</strong> <span class="price">$20</span></li>
-                <li><strong>Balení:</strong> Pytlíky ($5) / Papírky ($50)</li>
-            </ul>
-
-            <h3>2. Postup pěstování</h3>
-            <ol>
-                <li>Polož Plant Pot na skryté místo.</li>
-                <li>Vlož semínko a zalij ho Water Bottle.</li>
-                <li>Čekej 4 hodiny, než kytka plně vyroste.</li>
-                <li>Skliď hotovou trávu.</li>
-            </ol>
-
-            <h3>3. Zpracování</h3>
-            <ul>
-                <li><strong>Bagged Weed:</strong> Bagging Table + Baggy ($5) – prodej za cca $1,200 – $1,500.</li>
-                <li><strong>Joints:</strong> Joint Roller Table + Rolling Paper ($50).</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<!-- MODAL: METH -->
-<div id="meth-modal" class="modal-overlay" onclick="closeModalOnOutside(event, 'meth-modal')">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal('meth-modal')">&times;</span>
-        <div class="modal-body">
-            <h2>🧊 VAŘENÍ A ZPRACOVÁNÍ METHU</h2>
-            
-            <div class="tip-box-modal">
-                💡 <strong>TIP: Meth je nejlepší droga!</strong> Nabízí nejvyšší zisk ze všech aktivit.
+        <!-- Box s IP adresou serveru a tlačítkem pro kopírování -->
+        <div class="mx-auto mt-8 max-w-2xl rounded-2xl border border-slate-700/80 bg-cardbg/95 p-4 shadow-2xl shadow-black/50 sm:p-5">
+          <div class="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
+            <div class="text-left px-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                IP adresa serveru
+              </div>
+              <!-- ZDE MŮŽEŠ PŘEPSAT IP ADRESU -->
+              <div id="server-ip-display" class="mt-0.5 font-mono text-lg font-bold text-cyan-300 sm:text-2xl select-all">
+                play.vas-server.cz
+              </div>
             </div>
 
-            <h3>1. Suroviny & Vybavení</h3>
-            <ul>
-                <li><strong>Pseudo:</strong> <span class="price">$85</span> | <strong>Acid:</strong> <span class="price">$85</span> | <strong>Phos:</strong> <span class="price">$10</span></li>
-                <li><strong>Empty Tray:</strong> <span class="price">$175</span> | <strong>Baggy:</strong> <span class="price">$5 / ks</span></li>
-                <li><strong>Potřebné stoly:</strong> Cooking Table, Meth Oven, Meth Chiller, Bagging Table.</li>
-            </ul>
+            <button
+              id="copy-ip-btn"
+              type="button"
+              onclick="copyServerIp()"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
+            >
+              <svg id="copy-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span id="copy-btn-text">Kopírovat IP</span>
+            </button>
+          </div>
 
-            <h3>2. Postup vaření</h3>
-            <ol>
-                <li><strong>Smíchání (Cooking Table):</strong> Smíchej Pseudo, Acid a Phos -> získáš <em>Liquid Meth</em>.</li>
-                <li><strong>Příprava (Meth Oven):</strong> Vezmi Empty Tray a nalij na něj Liquid Meth.</li>
-                <li><strong>Chlazení (Meth Chiller):</strong> Vlož plech do Chilleru -> získáš <em>Meth Tray</em>.</li>
-                <li><strong>Rozbíjení (Meth Oven):</strong> Pomocí kladiva na pec rozbij ztuhlý meth na krystaly.</li>
-                <li><strong>Pytlíkování (Bagging Table):</strong> Zabali krystaly do Baggy ($5).</li>
-            </ol>
-        </div>
-    </div>
-</div>
-
-<!-- MODAL: HEROIN -->
-<div id="heroin-modal" class="modal-overlay" onclick="closeModalOnOutside(event, 'heroin-modal')">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal('heroin-modal')">&times;</span>
-        <div class="modal-body">
-            <h2>💉 VÝROBA HEROINU</h2>
-            
-            <h3>1. Suroviny a Stůl</h3>
-            <ul>
-                <li><strong>Heroin Cooking Table</strong> (speciální stůl)</li>
-                <li><strong>Poppy Resin</strong> (Maková pryskyřice)</li>
-                <li><strong>Acetic Anhydride</strong> (Anhydrid)</li>
-                <li><strong>Empty Syringe</strong> (Prázdná stříkačka)</li>
-            </ul>
-
-            <h3>2. Postup výroby</h3>
-            <ol>
-                <li>Polož a otevři Heroin Cooking Table.</li>
-                <li>Na lžíci smíchej Poppy Resin + Acetic Anhydride a zapalovačem směs rozehřej.</li>
-                <li>Hotovou tekutou směs z lžíce natáhni do Empty Syringe.</li>
-                <li>Získáš naplněnou stříkačku připravenou k prodeji.</li>
-            </ol>
-        </div>
-    </div>
-</div>
-
-<!-- MODAL: LOKACE PRODEJCE SEMÍNEK -->
-<div id="shop-location-modal" class="modal-overlay" onclick="closeModalOnOutside(event, 'shop-location-modal')">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal('shop-location-modal')">&times;</span>
-        <div class="modal-body">
-            <h2>📍 Prodejce semínek a potřeb</h2>
-            <p>Zde nakoupíš semínka trávy, květináče, vodu a základní chemikálie pro výrobu.</p>
-            <div class="location-info">
-                <strong>Popis místa:</strong> Jedná se o budovu obchodu u hlavní silnice (vjezd u čerpací stanice / obchůdku).
+          <!-- Doplňující info o verzi a resource packu -->
+          <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-3.5 text-left text-xs text-slate-300 sm:grid-cols-2">
+            <div class="flex items-center gap-2.5 rounded-xl bg-slate-900/75 px-3 py-2 border border-slate-800/80">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-cyan-400"></span>
+              <span><strong>Verze:</strong> <span id="info-version">1.21.4+ (PaperMC)</span></span>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- MODAL: LOKACE PRODEJCE STOLŮ -->
-<div id="table-location-modal" class="modal-overlay" onclick="closeModalOnOutside(event, 'table-location-modal')">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal('table-location-modal')">&times;</span>
-        <div class="modal-body">
-            <h2>📍 Prodejce výrobních stolů</h2>
-            <p>Místo, kde lze zakoupit pracovní stoly pro vaření methu a heroinu.</p>
-            <div class="location-info">
-                <strong>Popis místa:</strong> Schovaná tmavá ulička mezi budovami s nakládacími rampami.
+            <div class="flex items-center gap-2.5 rounded-xl bg-slate-900/75 px-3 py-2 border border-slate-800/80">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+              <span><strong>Resource pack:</strong> <span id="info-pack">Povolit serverové textury</span></span>
             </div>
+          </div>
         </div>
+
+        <!-- Rychlá tlačítka na Návod a Pravidla -->
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <a
+            href="#navod"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-6 py-3.5 text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/20 hover:border-cyan-400/60"
+          >
+            <span>Návod jak se připojit</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#pravidla"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-6 py-3.5 text-sm font-bold text-amber-200 transition hover:bg-amber-500/20 hover:border-amber-400/60"
+          >
+            <span>Pravidla serveru</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. SEKCE NÁVOD: JAK SE PŘIPOJIT A HRÁT
+         ===================================================================== -->
+    <section id="navod" class="py-16 sm:py-20 border-b border-slate-800/80">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <span class="inline-block rounded-lg bg-cyan-500/10 border border-cyan-400/25 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
+            Začínáme
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Návod jak se připojit a hrát
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Během pár minut jsi ve hře. Stačí dodržet tyto čtyři kroky, ať ti správně fungují vlastní textury, zbraně i dungeony.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- Krok 1 -->
+          <article class="group rounded-2xl border border-cardborder bg-cardbg p-6 transition hover:border-cyan-400/40 hover:shadow-xl hover:shadow-cyan-950/20">
+            <div class="flex items-center justify-between gap-4">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 font-mono text-sm font-extrabold text-cyan-300">
+                01
+              </span>
+              <span class="rounded-full bg-slate-800/90 px-3 py-1 text-[11px] font-semibold text-cyan-300">
+                Připojení &amp; Textury
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">
+              Připojení na server a stažení resource packu
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              V Minecraftu otevři <strong>Multiplayer</strong>, přidej adresu <code class="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-xs text-cyan-300">play.vas-server.cz</code> a před připojením zkontroluj, že máš v nastavení serveru povolené <strong>Server Resource Packs: Enabled</strong>. Při prvním vstupu se automaticky stáhnou custom modely zbraní, ikony a textury.
+            </p>
+          </article>
+
+          <!-- Krok 2 -->
+          <article class="group rounded-2xl border border-cardborder bg-cardbg p-6 transition hover:border-emerald-400/40 hover:shadow-xl hover:shadow-emerald-950/20">
+            <div class="flex items-center justify-between gap-4">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 font-mono text-sm font-extrabold text-emerald-300">
+                02
+              </span>
+              <span class="rounded-full bg-slate-800/90 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+                Start ve městě
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">
+              Výběr role / ranku a start ve městě / spawnu
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Po připojení začínáš v hlavním městě (spawnu) jako <strong>Hráč</strong>. Prohlédni si nástěnku, kovárnu a rozcestníky. Pokud hledáš pozici v týmu (např. <em>Helper</em> nebo <em>Developer</em>) či máš dotaz na A-Team, ozvi se přes Discord nebo ve hře – o právech a postupu vždy rozhoduje vedení serveru.
+            </p>
+          </article>
+
+          <!-- Krok 3 -->
+          <article class="group rounded-2xl border border-cardborder bg-cardbg p-6 transition hover:border-amber-400/40 hover:shadow-xl hover:shadow-amber-950/20">
+            <div class="flex items-center justify-between gap-4">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-400/30 font-mono text-sm font-extrabold text-amber-300">
+                03
+              </span>
+              <span class="rounded-full bg-slate-800/90 px-3 py-1 text-[11px] font-semibold text-amber-300">
+                RPG &amp; Loot
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">
+              Custom zbraně, ekonomika a dungeony
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Vybav se unikátními zbraněmi se speciálními staty a efekty, obchoduj s ostatními hráči, vylepšuj výbavu a vyrážej do dungeonů – ideálně v partě s kámoši nebo novými parťáky. Z dungeonů padají vzácné suroviny, měna a odměny na další postup.
+            </p>
+          </article>
+
+          <!-- Krok 4 -->
+          <article class="group rounded-2xl border border-cardborder bg-cardbg p-6 transition hover:border-cyan-400/40 hover:shadow-xl hover:shadow-cyan-950/20">
+            <div class="flex items-center justify-between gap-4">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 font-mono text-sm font-extrabold text-cyan-300">
+                04
+              </span>
+              <span class="rounded-full bg-slate-800/90 px-3 py-1 text-[11px] font-semibold text-cyan-300">
+                Výkon &amp; Fair-play
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">
+              Tipy pro plynulý chod a férové hraní
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Pro vyšší FPS a plynulý zážitek doporučujeme lehké klientské optimalizace jako <strong>Sodium</strong> (a případně <strong>Iris</strong> na shadery). Zároveň platí přísný zákaz zneužívání bugů – pokud najdeš chybu v dungeonu, itemech nebo ekonomice, nahlas ji místo využívání.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SEKCE PRAVIDLA SERVERU
+         ===================================================================== -->
+    <section id="pravidla" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl">
+            <span class="inline-block rounded-lg bg-amber-500/10 border border-amber-400/25 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+              Kodex chování
+            </span>
+            <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Pravidla serveru
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+              Platí stejně pro kamarády i nové hráče. Cílem je pohodová, férová a zábavná hra bez zbytečných hádek a ničení cizí práce.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-cardbg px-4 py-2.5 text-xs text-slate-300">
+            Neznalost pravidel neomlouvá.
+          </div>
+        </div>
+
+        <div class="mt-10 space-y-4">
+          <!-- Pravidlo 1 -->
+          <div class="rounded-2xl border border-cardborder bg-cardbg p-5 sm:p-6 transition hover:border-slate-700">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 border border-rose-400/30 font-mono text-sm font-bold text-rose-300">
+                1
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-white sm:text-lg">
+                    Žádné cheaty, hacky, autoclickery ani X-Ray
+                  </h3>
+                  <span class="rounded-md bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-300 border border-rose-400/20">
+                    Tvrdý zákaz
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                  Jakékoli cheat klienty, kill-aura, fly/speed hacky, freecam, X-Ray resource packy/mody, makra nebo automatické klikery jsou zakázány. Povoleny jsou pouze běžné klientské úpravy (např. Sodium, Iris, zoom, minimapa bez radarů hráčů/jeskyní, pokud není výslovně zakázáno).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pravidlo 2 -->
+          <div class="rounded-2xl border border-cardborder bg-cardbg p-5 sm:p-6 transition hover:border-slate-700">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-400/30 font-mono text-sm font-bold text-cyan-300">
+                2
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-white sm:text-lg">
+                    Respekt, slušnost a zákaz toxického chování či spamování
+                  </h3>
+                  <span class="rounded-md bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300 border border-cyan-400/20">
+                    Komunita
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                  Chovej se k ostatním hráčům i členům A-Teamu s respektem. Zakázány jsou urážky, obtěžování, nenávistné projevy, reklama na jiné servery, spam v chatu i záměrné kažení zážitku ostatním (včetně toxického chování v partě při dungeonech).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pravidlo 3 -->
+          <div class="rounded-2xl border border-cardborder bg-cardbg p-5 sm:p-6 transition hover:border-slate-700">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 font-mono text-sm font-bold text-emerald-300">
+                3
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-white sm:text-lg">
+                    Ochrana staveb a zákaz griefingu / krádeží mimo povolené zóny
+                  </h3>
+                  <span class="rounded-md bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-400/20">
+                    Svět &amp; Majetek
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                  Nenič cizí stavby, úpravu okolí ani soukromé truhly či stanoviště, pokud k tomu nemáš jasný souhlas majitele. Všechny akce se logují – jakékoli neoprávněné zásahy lze dohledat a vrátit zpět.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pravidlo 4 -->
+          <div class="rounded-2xl border border-cardborder bg-cardbg p-5 sm:p-6 transition hover:border-slate-700">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-400/30 font-mono text-sm font-bold text-amber-300">
+                4
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-white sm:text-lg">
+                    Zákaz zneužívání bugů / duplikací a zákaz kamarádíčkování v A-Teamu
+                  </h3>
+                  <span class="rounded-md bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-400/20">
+                    Férový balanc
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                  Zneužívání chyb (duplikace itemů/měny, přeskakování mechanik dungeonů, úniky ze zón) je přísně zakázáno. Zároveň platí absolutní zákaz zvýhodňování kamarádů či známých ze strany A-Teamu – práva neslouží k rozdávání itemů, ignorování prohřešků nebo „kamarádíčkování“ na úkor ostatních.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pravidlo 5 -->
+          <div class="rounded-2xl border border-cardborder bg-cardbg p-5 sm:p-6 transition hover:border-slate-700">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/30 font-mono text-sm font-bold text-sky-300">
+                5
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-white sm:text-lg">
+                    Respektování A-Teamu a správný postup při řešení problémů
+                  </h3>
+                  <span class="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300 border border-sky-400/20">
+                    Podpora
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                  Dbej pokynů členů A-Teamu (Helper, Admin, Hl. Admin, Developer, Owner). Pokud narazíš na bug, grief nebo spor, nehádej se veřejně v chatu – pořiď důkazy (čas, souřadnice, případně screenshot/záznam) a otevři ticket / nahlášení přes určené kanály. Pokud máš výhradu k zásahu člena týmu, řeš ji věcně s vedením (Hl. Admin / Owner).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Patička -->
+  <footer class="border-t border-slate-800/90 bg-cardbg/60 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left">
+      <div>
+        <span id="footer-server-name" class="font-bold text-slate-200">ARTXUR REALMS</span>
+        <span class="mx-2 text-slate-600">•</span>
+        <span id="footer-discord-text">Připoj se na náš Discord pro týmy do dungeonů a hlášení chyb</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#navod" class="hover:text-cyan-300 transition">Návod</a>
+        <a href="#pravidla" class="hover:text-amber-300 transition">Pravidla</a>
+        <button type="button" onclick="copyServerIp()" class="font-mono text-emerald-400 hover:text-emerald-300 transition cursor-pointer">
+          <span id="footer-ip-text">play.vas-server.cz</span>
+        </button>
+      </div>
     </div>
-</div>
+  </footer>
 
-<!-- JAVASCRIPT PRO OTEVÍRÁNÍ A ZAVÍRÁNÍ OKEN -->
-<script>
-    function openModal(id) {
-        document.getElementById(id).style.display = 'flex';
-    }
+  <!-- Toast / notifikační zpráva po zkopírování IP -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-emerald-400/40 bg-slate-900/95 px-4 py-3.5 text-sm text-white shadow-2xl backdrop-blur-md"
+  >
+    <div class="flex items-center gap-3">
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">
+        ✓
+      </span>
+      <div>
+        <div class="font-bold text-emerald-300">IP adresa zkopírována!</div>
+        <div id="toast-ip-detail" class="text-xs text-slate-300">play.vas-server.cz je připravena ve schránce.</div>
+      </div>
+    </div>
+  </div>
 
-    function closeModal(id) {
-        document.getElementById(id).style.display = 'none';
-    }
+  <script>
+    /**
+     * Aplikuje hodnoty ze SERVER_CONFIG do prvků na stránce,
+     * aby stačilo upravit konfiguraci na jednom místě.
+     */
+    function applyServerConfig() {
+      try {
+        document.title = `${SERVER_CONFIG.name} — Pravidla, návod a informace o serveru`;
 
-    function closeModalOnOutside(event, id) {
-        if (event.target.id === id) {
-            closeModal(id);
+        const headerName = document.getElementById('header-server-name');
+        if (headerName) headerName.textContent = SERVER_CONFIG.name;
+
+        const heroName = document.getElementById('hero-server-name');
+        if (heroName) {
+          const parts = SERVER_CONFIG.name.trim().split(/\s+/);
+          if (parts.length > 1) {
+            const first = parts.slice(0, -1).join(' ');
+            const last = parts[parts.length - 1];
+            heroName.innerHTML = `${escapeHtml(first)} <span class="bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">${escapeHtml(last)}</span>`;
+          } else {
+            heroName.innerHTML = `<span class="bg-gradient-to-r from-emerald-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">${escapeHtml(SERVER_CONFIG.name)}</span>`;
+          }
         }
-    }
-</script>
 
+        const tagline = document.getElementById('hero-tagline');
+        if (tagline) tagline.textContent = SERVER_CONFIG.tagline;
+
+        const versionBadge = document.getElementById('hero-version-badge');
+        if (versionBadge) versionBadge.textContent = `Verze: ${SERVER_CONFIG.version}`;
+
+        const infoVersion = document.getElementById('info-version');
+        if (infoVersion) infoVersion.textContent = SERVER_CONFIG.version;
+
+        const infoPack = document.getElementById('info-pack');
+        if (infoPack) infoPack.textContent = SERVER_CONFIG.resourcePackStatus;
+
+        const ipDisplay = document.getElementById('server-ip-display');
+        if (ipDisplay) ipDisplay.textContent = SERVER_CONFIG.ip;
+
+        const footerName = document.getElementById('footer-server-name');
+        if (footerName) footerName.textContent = SERVER_CONFIG.name;
+
+        const footerDiscord = document.getElementById('footer-discord-text');
+        if (footerDiscord) footerDiscord.textContent = SERVER_CONFIG.discordText;
+
+        const footerIp = document.getElementById('footer-ip-text');
+        if (footerIp) footerIp.textContent = SERVER_CONFIG.ip;
+      } catch (err) {
+        console.error('Chyba při načítání konfigurace serveru:', err);
+      }
+    }
+
+    /**
+     * Jednoduché escapování HTML znaků pro bezpečné vykreslení názvu serveru.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimeoutId = null;
+
+    /**
+     * Zobrazí informační toast zprávu v pravém dolním rohu.
+     */
+    function showToast(ipText) {
+      const toast = document.getElementById('copy-toast');
+      const detail = document.getElementById('toast-ip-detail');
+      if (!toast) return;
+
+      if (detail) {
+        detail.textContent = `${ipText} je připravena ve schránce.`;
+      }
+
+      toast.classList.remove('hidden', 'toast-animate');
+      // Vynucení reflow pro opakované spuštění animace
+      void toast.offsetWidth;
+      toast.classList.add('toast-animate');
+
+      if (toastTimeoutId) {
+        clearTimeout(toastTimeoutId);
+      }
+
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    /**
+     * Zkopíruje IP adresu serveru do schránky s fallbackem pro iFrame/starší prohlížeče.
+     */
+    function copyServerIp() {
+      const ipToCopy = SERVER_CONFIG.ip || document.getElementById('server-ip-display')?.textContent?.trim() || 'play.vas-server.cz';
+      const btnText = document.getElementById('copy-btn-text');
+
+      const onCopiedSuccess = () => {
+        if (btnText) {
+          const originalLabel = btnText.textContent;
+          btnText.textContent = 'Zkopírováno!';
+          setTimeout(() => {
+            btnText.textContent = originalLabel || 'Kopírovat IP';
+          }, 1800);
+        }
+        showToast(ipToCopy);
+      };
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(ipToCopy).then(onCopiedSuccess).catch(() => {
+            fallbackCopyText(ipToCopy, onCopiedSuccess);
+          });
+        } else {
+          fallbackCopyText(ipToCopy, onCopiedSuccess);
+        }
+      } catch (err) {
+        fallbackCopyText(ipToCopy, onCopiedSuccess);
+      }
+    }
+
+    /**
+     * Záložní kopírování přes dočasné textarea pole.
+     */
+    function fallbackCopyText(text, callback) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        if (typeof callback === 'function') callback();
+      } catch (e) {
+        console.error('Nepodařilo se zkopírovat IP adresu:', e);
+        showToast(text);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', applyServerConfig);
+  </script>
 </body>
 </html>
